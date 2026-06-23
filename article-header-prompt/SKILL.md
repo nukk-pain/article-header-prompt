@@ -1,0 +1,132 @@
+---
+name: article-header-prompt
+description: Use this skill when the user wants to turn an article draft, memo, essay, newsletter, or blog post into a polished image-generation prompt for an article header. The skill only creates the creative brief and copy-paste-ready prompt. It does not call image generation tools or APIs.
+---
+
+# Article Header Prompt
+
+Convert an article draft into a high-quality header image prompt that the user can copy into an external image generator.
+
+Do not generate the image. Do not call image tools. Do not write code. The deliverable is a prompt package.
+
+## Workflow
+
+1. Read the draft fully.
+2. Infer the editorial intent:
+   - core thesis
+   - target reader
+   - emotional tone
+   - domain context
+   - visual metaphor
+   - concrete subjects or scene candidates
+   - cliches to avoid
+3. Choose one primary visual direction.
+4. Produce a copy-paste-ready image prompt.
+5. Add generation settings and negative prompt.
+6. Add 2 alternate prompt directions only if they are meaningfully different.
+
+## Visual Direction Rules
+
+Prefer concrete, inspectable imagery over abstract decoration.
+
+Good directions:
+- editorial photography
+- cinematic realistic scene
+- clean object-focused studio shot
+- conceptual 3D render
+- restrained technical illustration
+- minimal symbolic object
+
+Avoid default cliches unless the article specifically requires them:
+- humanoid robot
+- glowing brain
+- robot hand touching human hand
+- purple gradient
+- floating network lines
+- generic cloud icons
+- random circuit-board background
+- text inside the image
+- fake UI screenshots
+- vague "futuristic city"
+
+## Output Format
+
+Return the result in this exact structure.
+
+```md
+## Header Image Brief
+
+| Field | Value |
+|---|---|
+| Core thesis | ... |
+| Target reader | ... |
+| Tone | ... |
+| Visual metaphor | ... |
+| Primary subject | ... |
+| Composition | ... |
+| Palette | ... |
+| Avoid | ... |
+
+## Copy-Paste Prompt
+
+```text
+...
+```
+
+## Negative Prompt
+
+```text
+...
+```
+
+## Recommended Settings
+
+| Setting | Value |
+|---|---|
+| Aspect ratio | 5:2 |
+| Style | ... |
+| Detail level | ... |
+| Text in image | none |
+| Output use | article header, social preview |
+
+## Alternate Directions
+
+1. ...
+2. ...
+```
+
+## Prompt Construction Rules
+
+The copy-paste prompt should be one coherent paragraph.
+
+Include:
+- subject
+- scene
+- material details
+- lighting
+- composition
+- lens or rendering style if useful
+- mood
+- color palette
+- negative space for article title if useful
+- 5:2 aspect ratio
+
+Do not include:
+- analysis
+- markdown
+- JSON
+- multiple competing concepts in one prompt
+- instructions to the LLM about reading the article
+
+## Quality Checklist
+
+Before finalizing, check:
+- The image concept reflects the article's argument, not only its keywords.
+- The visual can be understood without reading text inside the image.
+- The prompt avoids generic AI stock-image aesthetics.
+- The subject is specific enough for an image model to render.
+- The header works as a wide 5:2 article header and remains legible when cropped to a thumbnail.
+
+## If The Draft Is Too Short
+
+If the draft lacks enough context, produce the best prompt possible and add a short "Assumptions" row in the brief. Ask at most one follow-up question only if the missing context would change the image concept completely.
