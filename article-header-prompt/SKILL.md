@@ -5,9 +5,9 @@ description: Use this skill when the user wants to turn an article draft, memo, 
 
 # Article Header Prompt
 
-Convert an article draft into a high-quality header image prompt that the user can copy into an external image generator.
+Convert an article draft into high-quality header image prompts that the user can copy into an external image generator.
 
-Do not generate the image. Do not call image tools. Do not write code. The deliverable is a prompt package.
+Do not generate the image. Do not call image tools. The deliverable is **three prompt files written to disk**, one per visual direction.
 
 ## Workflow
 
@@ -20,10 +20,10 @@ Do not generate the image. Do not call image tools. Do not write code. The deliv
    - visual metaphor
    - concrete subjects or scene candidates
    - cliches to avoid
-3. Choose one primary visual direction.
-4. Produce a copy-paste-ready image prompt.
-5. Add generation settings and negative prompt.
-6. Add 2 alternate prompt directions only if they are meaningfully different.
+3. Choose **three meaningfully different** visual directions (not minor variations of one idea).
+4. For each direction, produce a complete prompt package: brief table, copy-paste-ready prompt, negative prompt, and recommended settings.
+5. Write each package to its own numbered file under the output folder (see **File Output**).
+6. After writing, reply in chat with the output folder path and a one-line summary of each direction.
 
 ## Visual Direction Rules
 
@@ -49,9 +49,21 @@ Avoid default cliches unless the article specifically requires them:
 - fake UI screenshots
 - vague "futuristic city"
 
-## Output Format
+## File Output
 
-Return the result in this exact structure.
+Write the result to disk. Do not paste the full prompts into chat — only summarize.
+
+**Folder:** create `output/YYYYMMDD_<title>/` in the current working directory.
+- `YYYYMMDD` is today's date. Get it with `date +%Y%m%d`.
+- `<title>` is a short slug derived from the article's main topic. Lowercase or keep Korean as-is, replace spaces with hyphens, strip filesystem-unsafe characters (`/ \ : * ? " < > |`), and keep it under ~40 characters.
+- Because the folder name is keyed to the article's date and title, a different input article produces a different folder. If the same article is processed again on the same day, reuse the folder and overwrite the three files.
+
+**Files:** write exactly three files, one per visual direction:
+- `image_prompt_01.md`
+- `image_prompt_02.md`
+- `image_prompt_03.md`
+
+Each file contains one complete prompt package in this exact structure:
 
 ```md
 ## Header Image Brief
@@ -88,12 +100,9 @@ Return the result in this exact structure.
 | Detail level | ... |
 | Text in image | none |
 | Output use | article header, social preview |
-
-## Alternate Directions
-
-1. ...
-2. ...
 ```
+
+The three files share the same article (so the brief's Core thesis / Target reader / Tone match), but each presents a distinct visual direction — different primary subject, composition, and palette.
 
 ## Prompt Construction Rules
 
